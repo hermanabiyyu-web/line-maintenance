@@ -434,11 +434,19 @@ setTimeout(() => {
 
 $('loginForm').addEventListener('submit', event => {
   event.preventDefault()
+  const username = $('loginForm').querySelectorAll('input')[0].value.trim()
+  const password = $('loginForm').querySelectorAll('input')[1].value
+
+  if (username !== 'supervisor' || password !== '123456') {
+    alert('Username atau password salah!')
+    return
+  }
+
   $('login').classList.add('hidden')
   $('dashboard').classList.remove('hidden')
   renderMachines()
+  $('loginForm').reset()
 })
-
 $('logoutBtn').addEventListener('click', () => {
   $('dashboard').classList.add('hidden')
   $('login').classList.remove('hidden')
