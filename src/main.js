@@ -276,11 +276,11 @@ document.querySelector('#app').innerHTML = `
 
   <section id="reportsPage" class="dashboard hidden">
     <header class="dash-header">
-      <div class="brand-mark">
+      <div class="dash-brand">
         <img src="/medifarma-logo.png" alt="Medifarma">
-        <span>LINE MAINTENANCE</span>
+        <div><strong>LINE MAINTENANCE</strong><small>MLI PRODUCTION</small></div>
       </div>
-      <button type="button" id="backReports">KEMBALI</button>
+      <button type="button" id="backReports" class="logout-btn">KEMBALI</button>
     </header>
     <main class="page-content">
       <h2>LAPORAN MTTR & MTBF</h2>
