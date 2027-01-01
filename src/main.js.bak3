@@ -1,0 +1,87 @@
+import './style.css'
+
+document.querySelector('#app').innerHTML = `
+  <section id="splash" class="screen splash">
+    <img class="brand-mark" src="/medifarma-logo.png" alt="Logo Medifarma">
+    <div class="brand-name">MEDIFARMA</div>
+    <h1>LINE MAINTENANCE</h1>
+    <p>MLI PRODUCTION</p>
+    <div class="gear">⚙</div>
+    <div class="loading">MAINTENANCE SYSTEM</div>
+    <div class="progress"><span></span></div>
+  </section>
+
+  <section id="login" class="screen login hidden">
+    <div class="login-brand">
+      <img class="brand-mark" src="/medifarma-logo.png" alt="Logo Medifarma">
+      <div class="brand-name">MEDIFARMA</div>
+      <h1>LINE MAINTENANCE</h1>
+      <p>MLI PRODUCTION</p>
+    </div>
+    <div class="login-card">
+      <h2>LOGIN USER</h2>
+      <p class="subtitle">Silakan masuk untuk melanjutkan</p>
+      <form id="loginForm">
+        <label>Username / Email</label>
+        <input type="text" placeholder="Masukkan username atau email" autocomplete="username" required>
+        <label>Password</label>
+        <input type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+        <button type="submit">MASUK</button>
+      </form>
+      <p class="notice">AUTHORIZED PERSONNEL ONLY</p>
+    </div>
+    <footer>LINE MAINTENANCE · MLI PRODUCTION</footer>
+  </section>
+
+  <section id="dashboard" class="dashboard hidden">
+    <header class="dash-header">
+      <div class="dash-brand">
+        <img src="/medifarma-logo.png" alt="Medifarma">
+        <div><strong>LINE MAINTENANCE</strong><small>MLI PRODUCTION</small></div>
+      </div>
+      <button id="logoutBtn" class="logout-btn">KELUAR</button>
+    </header>
+
+    <main class="dash-content">
+      <div class="welcome">
+        <p>MAINTENANCE MANAGEMENT SYSTEM</p>
+        <h2>Dashboard</h2>
+        <span>Ringkasan aktivitas maintenance</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span>Total Mesin</span><strong>0</strong><small>Data mesin</small></div>
+        <div class="stat-card"><span>Breakdown</span><strong>0</strong><small>Kerusakan aktif</small></div>
+        <div class="stat-card"><span>Job Order</span><strong>0</strong><small>Pekerjaan berjalan</small></div>
+        <div class="stat-card"><span>PM</span><strong>0</strong><small>Preventive maintenance</small></div>
+      </div>
+
+      <h3>MENU MAINTENANCE</h3>
+      <div class="menu-grid">
+        <button class="menu-card"><span>⚙️</span><strong>Data Mesin</strong><small>Daftar mesin produksi</small></button>
+        <button class="menu-card"><span>🚨</span><strong>Laporan Kerusakan</strong><small>Catat breakdown mesin</small></button>
+        <button class="menu-card"><span>🛠️</span><strong>Riwayat Pekerjaan</strong><small>Aktivitas perbaikan</small></button>
+        <button class="menu-card"><span>📅</span><strong>Preventive Maintenance</strong><small>Jadwal dan pelaksanaan PM</small></button>
+        <button class="menu-card"><span>📦</span><strong>Spare Part</strong><small>Persediaan suku cadang</small></button>
+        <button class="menu-card"><span>📊</span><strong>Laporan MTTR & MTBF</strong><small>Analisis performa mesin</small></button>
+      </div>
+    </main>
+    <footer class="dash-footer">LINE MAINTENANCE · MLI PRODUCTION</footer>
+  </section>
+`
+
+setTimeout(() => {
+  document.querySelector('#splash').classList.add('hidden')
+  document.querySelector('#login').classList.remove('hidden')
+}, 3000)
+
+document.querySelector('#loginForm').addEventListener('submit', event => {
+  event.preventDefault()
+  document.querySelector('#login').classList.add('hidden')
+  document.querySelector('#dashboard').classList.remove('hidden')
+})
+
+document.querySelector('#logoutBtn').addEventListener('click', () => {
+  document.querySelector('#dashboard').classList.add('hidden')
+  document.querySelector('#login').classList.remove('hidden')
+})
