@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Setup Java
@@ -30,9 +30,6 @@ jobs:
         with:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
-
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
 
       - name: Install dependencies
         run: npm ci
