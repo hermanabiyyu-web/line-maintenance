@@ -59,9 +59,9 @@ document.querySelector('#app').innerHTML = `
       </div>
       <div class="stat-grid">
         <div class="stat-card"><span>Total Mesin</span><strong id="totalMachines">0</strong><small>Data mesin</small></div>
-        <div class="stat-card"><span>Breakdown</span><strong>0</strong><small>Kerusakan aktif</small></div>
-        <div class="stat-card"><span>Job Order</span><strong>0</strong><small>Pekerjaan berjalan</small></div>
-        <div class="stat-card"><span>PM</span><strong>0</strong><small>Preventive maintenance</small></div>
+        <div class="stat-card"><span>Breakdown</span><strong id="totalBreakdowns">0</strong><small>Kerusakan aktif</small></div>
+        <div class="stat-card"><span>Job Order</span><strong id="totalJobs">0</strong><small>Pekerjaan berjalan</small></div>
+        <div class="stat-card"><span>PM</span><strong id="totalPM">0</strong><small>Preventive maintenance</small></div>
       </div>
       <h3>MENU MAINTENANCE</h3>
       <div class="menu-grid">
@@ -232,10 +232,10 @@ document.querySelector('#app').innerHTML = `
 
   <section id="pmPage" class="dashboard hidden">
     <header class="dash-header">
-      <div class="brand-mark"><img src="/medifarma-logo.png" alt="Medifarma"><span>LINE MAINTENANCE</span></div>
-      <button type="button" id="backPM">KEMBALI</button>
+      <div class="dash-brand"><img src="/medifarma-logo.png" alt="Medifarma"><div><strong>LINE MAINTENANCE</strong><small>MLI PRODUCTION</small></div></div>
+      <button type="button" id="backPM" class="logout-btn">KEMBALI</button>
     </header>
-    <main class="page-content">
+    <main class="dash-content">
       <h2>PREVENTIVE MAINTENANCE</h2>
       <div class="job-form-card">
         <h3 id="pmFormTitle">JADWAL PREVENTIVE MAINTENANCE</h3>
@@ -282,7 +282,7 @@ document.querySelector('#app').innerHTML = `
       </div>
       <button type="button" id="backReports" class="logout-btn">KEMBALI</button>
     </header>
-    <main class="page-content">
+    <main class="dash-content">
       <h2>LAPORAN MTTR & MTBF</h2>
       <p class="report-note">Analisis performa dan keandalan mesin</p>
 
@@ -321,13 +321,10 @@ document.querySelector('#app').innerHTML = `
 
   <section id="sparePage" class="dashboard hidden">
     <header class="dash-header">
-      <div class="brand-mark">
-        <img src="/medifarma-logo.png" alt="Medifarma">
-        <span>LINE MAINTENANCE</span>
-      </div>
-      <button type="button" id="backSpare">KEMBALI</button>
+      <div class="dash-brand"><img src="/medifarma-logo.png" alt="Medifarma"><div><strong>LINE MAINTENANCE</strong><small>MLI PRODUCTION</small></div></div>
+      <button type="button" id="backSpare" class="logout-btn">KEMBALI</button>
     </header>
-    <main class="page-content">
+    <main class="dash-content">
       <h2>SPARE PART MANAGEMENT</h2>
       <div class="job-form-card">
         <h3>TAMBAH MASTER SPARE PART</h3>
@@ -534,6 +531,7 @@ $('machineList').addEventListener('click', event => {
 function saveBreakdowns() {
   localStorage.setItem('line_maintenance_breakdowns', JSON.stringify(breakdowns))
   renderBreakdowns()
+  renderDashboardStats()
 }
 
 function populateBreakdownMachines() {
@@ -663,6 +661,7 @@ renderBreakdowns()
 function saveJobs() {
   localStorage.setItem('line_maintenance_jobs', JSON.stringify(jobs))
   renderJobs()
+  renderDashboardStats()
 }
 
 function generateJobNumber() {
@@ -854,9 +853,17 @@ const savedPM = localStorage.getItem('line_maintenance_pm')
 let preventive = savedPM ? JSON.parse(savedPM) : []
 let editingPMId = null
 
+function renderDashboardStats() {
+  $('totalMachines').textContent = machines.length
+  $('totalBreakdowns').textContent = breakdowns.filter(item => item.status === 'Open' || item.status === 'In Progress').length
+  $('totalJobs').textContent = jobs.filter(item => item.status === 'Open' || item.status === 'In Progress').length
+  $('totalPM').textContent = preventive.length
+}
+
 function savePMData() {
   localStorage.setItem('line_maintenance_pm', JSON.stringify(preventive))
   renderPM()
+  renderDashboardStats()
 }
 
 function populatePMMachines() {
@@ -868,8 +875,6 @@ function renderPM() {
   const today = new Date().toISOString().slice(0, 10)
   $('pmCount').textContent = `${preventive.length} PM`
   const overdue = preventive.filter(p => p.status !== 'Completed' && p.date < today).length
-  const stat = document.querySelectorAll('.stat-card')
-  if (stat[3]) stat[3].querySelector('strong').textContent = preventive.length
   if (!preventive.length) {
     $('pmList').innerHTML = '<div class="empty-machine">Belum ada jadwal PM.</div>'
     return
@@ -965,6 +970,7 @@ $('pmList').addEventListener('click', event => {
 
 populatePMMachines()
 renderPM()
+renderDashboardStats()
 
 // ================= SPARE PART MANAGEMENT =================
 
